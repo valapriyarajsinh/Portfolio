@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | Priyarajsinh Vala</title>
+  
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    .timeline {
+      position: relative;
+      padding-left: var(--sp-5);
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-base);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: var(--sp-4);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--sp-5) * -1);
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--br-full);
+      background: var(--accent-base);
+      border: 3px solid var(--bg-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar"></nav>
+
+  <main style="padding-top: 100px; min-height: calc(100vh - 100px);">
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <h1 class="section-title">About <span class="gradient-text">Me</span></h1>
+        </div>
+        
+        <!-- Bio -->
+        <div class="card reveal fade-up delay-100" style="margin-bottom: var(--sp-6);">
+          <div id="about-bio" class="rich-text" style="font-size: 1.125rem; color: var(--text-primary);">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-5);">
+          <!-- Work Experience -->
+          <div class="reveal fade-up delay-200">
+            <h2 style="margin-bottom: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2);">
+              <i class="fa-solid fa-briefcase gradient-text-warm"></i> Experience
+            </h2>
+            <div class="timeline" id="experience-timeline">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+          
+          <!-- Education -->
+          <div class="reveal fade-up delay-300">
+            <h2 style="margin-bottom: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2);">
+              <i class="fa-solid fa-graduation-cap gradient-text-warm"></i> Education
+            </h2>
+            <div class="timeline" id="education-timeline">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Certifications -->
+        <div class="reveal fade-up delay-400" style="margin-top: var(--sp-6);">
+          <h2 style="margin-bottom: var(--sp-4); display: flex; align-items: center; gap: var(--sp-2);">
+            <i class="fa-solid fa-certificate gradient-text-warm"></i> Certifications
+          </h2>
+          <div id="certifications-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-4);">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Fetch Profile
+      const profile = await api.getProfile();
+      if (profile) {
+        document.getElementById('about-bio').innerHTML = profile.long_bio.replace(/\n/g, '<br><br>');
+      }
+      
+      // Fetch Experience
+      const experience = await api.getExperience();
+      const expContainer = document.getElementById('experience-timeline');
+      if (experience && experience.length > 0) {
+        expContainer.innerHTML = experience.map(exp => `
+          <div class="timeline-item">
+            <h3 style="margin-bottom: var(--sp-1);">${exp.job_title}</h3>
+            <div style="color: var(--accent-light); font-weight: 500; margin-bottom: var(--sp-1);">${exp.company} | ${exp.location}</div>
+            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: var(--sp-2);">${exp.start_date} - ${exp.end_date || 'Present'}</div>
+            <p style="color: var(--text-muted);">${exp.description}</p>
+          </div>
+        `).join('');
+      } else {
+        expContainer.innerHTML = '<p class="text-muted">No experience entries found.</p>';
+      }
+
+      // Fetch Education
+      const education = await api.getEducation();
+      const eduContainer = document.getElementById('education-timeline');
+      if (education && education.length > 0) {
+        eduContainer.innerHTML = education.map(edu => `
+          <div class="timeline-item">
+            <h3 style="margin-bottom: var(--sp-1);">${edu.degree}</h3>
+            <div style="color: var(--accent-light); font-weight: 500; margin-bottom: var(--sp-1);">${edu.institution}</div>
+            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: var(--sp-2);">${edu.start_year} - ${edu.end_year || 'Present'} | ${edu.grade}</div>
+            <p style="color: var(--text-muted);">${edu.description}</p>
+          </div>
+        `).join('');
+      } else {
+        eduContainer.innerHTML = '<p class="text-muted">No education entries found.</p>';
+      }
+
+      // Fetch Certifications
+      const certs = await api.getCertifications();
+      const certContainer = document.getElementById('certifications-grid');
+      if (certs && certs.length > 0) {
+        certContainer.innerHTML = certs.map(cert => `
+          <div class="card" style="padding: var(--sp-3);">
+            <h4 style="margin-bottom: 4px;">${cert.title}</h4>
+            <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 8px;">${cert.issuer}</div>
+            <div style="font-size: 0.75rem; color: var(--accent-secondary); margin-bottom: 8px;">Issued: ${cert.issue_date}</div>
+            <p style="font-size: 0.875rem; color: var(--text-muted);">${cert.description}</p>
+          </div>
+        `).join('');
+      } else {
+        certContainer.innerHTML = '<p class="text-muted">No certifications found.</p>';
+      }
+    });
+  </script>
+</body>
+</html>

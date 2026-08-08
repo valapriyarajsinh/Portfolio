@@ -1,0 +1,95 @@
+15 days
+INTERNSHIPS
+University
+UG Sem 6--7.70 CPI
+Gujarat Technological
+UniversityCPI
+UG Sem 5--
+Gujarat Technological7.55
+UniversityCPI
+UG Sem 4--
+Gujarat Technological7.38
+UniversityCPI
+UG Sem 3--
+Gujarat Technological7.34
+UniversityCPI
+UG Sem 2--
+Gujarat Technological6.33
+UniversityCPI
+UG Sem 1--
+Gujarat Technological4.82
+10thChrist SchoolGSEB202181.67%
+Vidhyasankul
+12th (Science)GSEB202368.00%
+Vidhyadhish
+TECHNOLOGY (Current UG)TechnologyUniversity
+Pursuing7.70 CPI
+INFORMATIONInstitute ofGujarat Technological
+QualificationInstitute / SchoolBoard / UniversityYearCPI / %
+EDUCATION
+Bhavnagar, Gujarat
+8866473131
+8866473131
+valapriyarajsinh@gmail.com
+Enrollment No: 230430116141 | Department: BE | Final CPI: 7.70
+INFORMATION TECHNOLOGY STUDENT
+VALA PRIYARAJSINH GHANSHYAMSINH
+----------------Page (0) Break----------------
+Shantilal Shah Engineering College
+Management of Codewave Hackathon (District level)
+Completed: Aug 2025
+Shantilal Shah Engineering College
+Codewave Bhavnagar 1.0 (District level)
+CERTIFICATIONS
+Solidity (Smart Contract development), web3.dart
+Git, GitHub, Android StudioHTMLJavaJavaScriptMySQLPython
+AngularJSASP.NETCSSFirebase Authentication, Firebase StorageFlutter, Dart
+SKILLS
+Technologies:. NET framework,My SQL, Visual Studio IDE
+user experience while strengthening full-stack desktop application development skills
+three-tier architecture with a responsive UI, focusing on database integration, performance, and
+authentication, book browsing, shopping cart, checkout, and profile management. Implemented a
+Application using C#, .NET WinForms, MySQL, and SQL. The application features secure user
+Developed &quot;Hogwarts Library – Online Book Buying System&quot;, a Windows Desktop
+Role: Full stack developer
+15 days
+Hogwarts Library - Online book buying system
+Technologies:Flutter, Firebase, Ethereum, Solidity, Web3.dart
+history, and tamper-resistant vote recording
+authentication. Integrated Firebase with Ethereum smart contracts for voter verification, election
+Developed a secure digital voting workflow with blockchain-based vote immutability and
+Role: Flutter developer
+3 Months
+E-Voting System Using Blockchain
+PROJECTS
+strengthening programming and analytical skills.
+Windows Forms development, Visual Studio, event handling, coding, testing, and debugging, while
+Completed a 15-day .NET internship at LNX Cloud Technology, gaining practical experience in
+LNX Cloud Technology (Stipend: Unpaid)
+Intern
+----------------Page (1) Break----------------
+Driving License: Yes
+Aadhaar No: XXXX-XXXX-0781
+VERIFICATION
+Bond Acceptance: Yes
+Night Shift Ready: Yes
+Relocation Ready: Yes
+Any
+Locations:
+Any
+Job Types:
+PREFERENCES
+Completed: Dec 2024
+Spoken Tutorial Project, IIT Bombay
+RDBMS PostgreSQL
+Completed: Jun 2026
+EduPyramids, SINE, IIT Bombay
+Android app using Kotlin
+Completed: Jun 2026
+EduPyramids, SINE, IIT Bombay
+Python for Machine Learning
+Completed: Apr 2024
+Shantilal Shah Engineering College
+Techno Quiz
+Completed: Aug 2025
+----------------Page (2) Break----------------
