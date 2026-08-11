@@ -20,7 +20,7 @@ async function initDB() {
       });
       
       const dbName = process.env.DB_NAME || 'portfolio_db';
-      await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;`);
+      await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
       console.log(`✅ Database \`${dbName}\` created or already exists.`);
       await connection.query(`USE \`${dbName}\`;`);
     } else {
@@ -36,8 +36,8 @@ async function initDB() {
     }
 
     // Read schema and seed files
-    const schemaPath = path.join(__dirname, '../schema.sql');
-    const seedPath = path.join(__dirname, '../seed.sql');
+    const schemaPath = path.join(__dirname, '../Database/schema.sql');
+    const seedPath = path.join(__dirname, '../Database/seed.sql');
     
     if (fs.existsSync(schemaPath)) {
       const schemaSql = fs.readFileSync(schemaPath, 'utf8');

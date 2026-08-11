@@ -1,63 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact | Priyarajsinh Vala</title>
-  
+
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/animations.css">
   <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
 </head>
+
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <div class="noise-overlay"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <canvas id="particles-canvas"></canvas>
 
-  <main style="padding-top: 100px; min-height: calc(100vh - 100px);">
+  <nav class="navbar scrolled" id="navbar"></nav>
+
+  <main>
+    <div class="page-header">
+      <div class="grid-bg"></div>
+      <div class="orb orb-purple" style="width: 300px; height: 300px; bottom: -100px; left: -50px;"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="reveal fade-up">
+          <div class="section-label"><i class="fa-regular fa-envelope"></i> Contact</div>
+          <h1 class="section-title" style="margin-bottom: var(--sp-2);">Get in <span class="gradient-text">Touch</span>
+          </h1>
+          <p class="section-subtitle" style="text-align: left;">Have a question or want to work together? Let's connect!
+          </p>
+        </div>
+      </div>
+    </div>
+
     <section class="section">
       <div class="container">
-        <div class="section-header reveal fade-up">
-          <h1 class="section-title">Get in <span class="gradient-text">Touch</span></h1>
-          <p class="section-subtitle">Have a question or want to work together?</p>
-        </div>
-        
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--sp-5); align-items: start;">
+        <div class="contact-grid"
+          style="display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--sp-5); align-items: start;">
           <!-- Contact Info -->
-          <div class="reveal fade-right delay-100" style="display: flex; flex-direction: column; gap: var(--sp-3);">
-            <div id="contact-info-cards">
-              <!-- Populated via JS -->
-            </div>
+          <div class="reveal fade-right delay-100">
+            <div style="display: flex; flex-direction: column; gap: var(--sp-3);" id="contact-info-cards"></div>
           </div>
-          
+
           <!-- Contact Form -->
-          <div class="card reveal fade-left delay-200">
-            <h3 style="margin-bottom: var(--sp-4);">Send a Message</h3>
+          <div class="card reveal fade-left delay-200" style="padding: var(--sp-5);">
+            <h3 style="margin-bottom: var(--sp-2); font-size: 1.3rem;">Send a Message</h3>
+            <p style="color: var(--text-muted); margin-bottom: var(--sp-4); font-size: 0.9rem;">Fill in the details
+              below and I'll get back to you within 24 hours.</p>
             <form id="contact-form">
-              <div class="form-group">
-                <label class="form-label" for="full_name">Full Name *</label>
-                <input type="text" id="full_name" name="full_name" class="form-control" required placeholder="John Doe">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3);">
+                <div class="form-group">
+                  <label class="form-label" for="full_name">Full Name *</label>
+                  <input type="text" id="full_name" name="full_name" class="form-control" required
+                    placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address *</label>
+                  <input type="email" id="email" name="email" class="form-control" required
+                    placeholder="example@gmail.com">
+                </div>
               </div>
-              
-              <div class="form-group">
-                <label class="form-label" for="email">Email Address *</label>
-                <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
-              </div>
-              
+
               <div class="form-group">
                 <label class="form-label" for="subject">Subject</label>
                 <input type="text" id="subject" name="subject" class="form-control" placeholder="Project Inquiry">
               </div>
-              
+
               <div class="form-group">
                 <label class="form-label" for="message">Message *</label>
-                <textarea id="message" name="message" class="form-control" required placeholder="Hello, I'd like to talk about..."></textarea>
+                <textarea id="message" name="message" class="form-control" required
+                  placeholder="Hello, I'd like to talk about..." style="min-height: 160px;"></textarea>
               </div>
-              
-              <button type="submit" class="btn btn-primary" style="width: 100%;" id="submit-btn">
-                <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
-              </button>
+
+              <div style="display: flex; gap: var(--sp-3); width: 100%;">
+                <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;" id="submit-btn">
+                  <span>Send Message</span> 🚀
+                </button>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=valapriyarajsinh@gmail.com" target="_blank" class="btn btn-outline" style="flex: 1; justify-content: center;">
+                  <span>Open in Gmail</span> ✉️
+                </a>
+              </div>
             </form>
           </div>
         </div>
@@ -72,4 +98,5 @@
   <script src="/js/app.js"></script>
   <script src="/js/contact.js"></script>
 </body>
+
 </html>

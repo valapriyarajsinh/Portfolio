@@ -8,7 +8,14 @@ const api = {
         headers: { 'Content-Type': 'application/json', ...options.headers },
         ...options
       });
-      const data = await response.json();
+      
+      let data;
+      try {
+        data = await response.json();
+      } catch (e) {
+        throw new Error(`Invalid server response (Status: ${response.status})`);
+      }
+      
       if (!response.ok) throw new Error(data.message || 'API request failed');
       return data.data; // Return the nested data object
     } catch (error) {

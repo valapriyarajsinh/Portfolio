@@ -9,30 +9,39 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/animations.css">
   <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <div class="noise-overlay"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <canvas id="particles-canvas"></canvas>
 
-  <main style="padding-top: 100px; min-height: calc(100vh - 100px);">
+  <nav class="navbar scrolled" id="navbar"></nav>
+
+  <main>
+    <div class="page-header">
+      <div class="grid-bg"></div>
+      <div class="orb orb-pink" style="width: 300px; height: 300px; top: -50px; right: 5%;"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="reveal fade-up">
+          <div class="section-label"><i class="fa-solid fa-folder-open"></i> Portfolio</div>
+          <h1 class="section-title" style="margin-bottom: var(--sp-2);">My <span class="gradient-text">Projects</span></h1>
+          <p class="section-subtitle" style="text-align: left;">A collection of my recent work and experiments.</p>
+        </div>
+      </div>
+    </div>
+
     <section class="section">
       <div class="container">
-        <div class="section-header reveal fade-up">
-          <h1 class="section-title">My <span class="gradient-text">Projects</span></h1>
-          <p class="section-subtitle">A collection of my recent work and experiments.</p>
-        </div>
-        
         <!-- Category Filter -->
-        <div class="reveal fade-up delay-100" style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-bottom: var(--sp-5);" id="project-filters">
-          <!-- Populated via JS -->
-          <button class="btn btn-outline filter-btn active" data-filter="all" style="border-radius: var(--br-full);">All</button>
+        <div class="reveal fade-up" style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-bottom: var(--sp-6);" id="project-filters">
+          <button class="btn btn-outline filter-btn active" data-filter="all" style="padding: 8px 20px; font-size: 0.85rem;">All</button>
         </div>
         
         <!-- Projects Grid -->
-        <div id="all-projects-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--sp-4);">
-          <!-- Populated via JS -->
-        </div>
+        <div id="all-projects-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--sp-4);"></div>
       </div>
     </section>
   </main>

@@ -9,23 +9,34 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/animations.css">
   <link rel="stylesheet" href="/css/responsive.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
 </head>
 <body>
 
-  <nav class="navbar" id="navbar"></nav>
+  <div class="noise-overlay"></div>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <canvas id="particles-canvas"></canvas>
 
-  <main style="padding-top: 100px; min-height: calc(100vh - 100px);">
+  <nav class="navbar scrolled" id="navbar"></nav>
+
+  <main>
+    <div class="page-header">
+      <div class="grid-bg"></div>
+      <div class="orb orb-cyan" style="width: 300px; height: 300px; top: -50px; left: 10%;"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="reveal fade-up">
+          <div class="section-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Skills</div>
+          <h1 class="section-title" style="margin-bottom: var(--sp-2);">Skills & <span class="gradient-text">Technologies</span></h1>
+          <p class="section-subtitle" style="text-align: left;">My technical toolkit and proficiency levels across different domains.</p>
+        </div>
+      </div>
+    </div>
+
     <section class="section">
       <div class="container">
-        <div class="section-header reveal fade-up">
-          <h1 class="section-title">Skills & <span class="gradient-text">Technologies</span></h1>
-          <p class="section-subtitle">My technical toolkit and proficiency levels.</p>
-        </div>
-        
-        <div id="skills-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: var(--sp-4);">
-          <!-- Populated via JS -->
-          <div style="text-align: center; grid-column: 1 / -1;">
+        <div id="skills-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: var(--sp-5);">
+          <div style="text-align: center; grid-column: 1 / -1; padding: var(--sp-6);">
             <div class="spinner" style="margin: 0 auto;"></div>
           </div>
         </div>
